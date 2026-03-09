@@ -1,0 +1,61 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">My Tasks</h2>
+    
+    <div style="width: 180px;">
+      <select class="form-select form-select-sm rounded-pill shadow-sm" (change)="changeFilter($event)">
+        <option value="all">All Tasks</option>
+        <option value="active">Active</option>
+        <option value="completed">Completed</option>
+        <option value="overdue">Overdue</option>
+      </select>
+    </div>
+  </div>
+
+<div class="row g-3">
+  <div class="col-md-6 col-lg-4" *ngFor="let task of filteredTasks$ | async">
+    
+    <div class="card h-100 shadow-lg border-0 rounded-4 bg-light">
+      <div class="card-body">
+        <h5 class="card-title fw-bold"
+            [style.color]="(task.priority | lowercase) === 'low' ? '#198754' : 
+                           (task.priority | lowercase) === 'medium' ? '#997404' : 
+                           (task.priority | lowercase) === 'high' ? '#dc3545' : 'black'">
+          {{ task.title | uppercase }}
+        </h5>
+        
+        <span class="badge rounded-pill mb-2 shadow-sm" 
+              [style.backgroundColor]="(task.priority | lowercase) === 'low' ? '#198754' : 
+                                       (task.priority | lowercase) === 'medium' ? '#ffc107' : 
+                                       (task.priority | lowercase) === 'high' ? '#dc3545' : '#6c757d'"
+              [style.color]="(task.priority | lowercase) === 'medium' ? 'black' : 'white'"
+              style="padding: 0.5rem 0.8rem; font-weight: bold; display: inline-block;">
+            {{ task.priority }}
+        </span>
+        
+        <p class="card-text text-muted small mt-2">
+          {{ task.description | truncate:80 }}
+        </p>
+
+        <div class="form-check mb-2">
+          <input class="form-check-input" type="checkbox" 
+                 [checked]="task.completed" 
+                 (change)="toggleComplete(task)">
+          <label class="form-check-label small" [class.text-decoration-line-through]="task.completed">
+            Mark as Completed
+          </label>
+        </div>
+      </div> <div class="card-footer bg-transparent border-0 pt-0">
+        <small class="text-secondary fw-semibold">
+          Due: {{ task.dueDate | date:'mediumDate' }}
+        </small>
+      </div>
+    </div> </div> </div> 
+
+
+
+
+  <div *ngIf="(filteredTasks$ | async)?.length === 0" class="text-center mt-5">
+    <p class="text-muted">No tasks found. </p>
+  </div>
+</div>

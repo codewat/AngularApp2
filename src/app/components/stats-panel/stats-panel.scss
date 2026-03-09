@@ -1,0 +1,29 @@
+.stats { display: flex;
+     gap: 1rem;
+      padding: 5rem;
+     background: #d1d1d1;
+     border-radius: 8px;;
+     height: 10px;
+      align-items: center;
+      justify-content: center;
+    }
+.total {
+    font-weight: 600;
+    color: #0d00ff;
+    font-size: 1.5rem;
+}
+.active {
+    font-weight: 600;
+    color: #009319;
+    font-size: 1.5rem;
+}
+.completed {
+    font-weight: 600;
+    color: #f82bff;
+    font-size: 1.5rem;
+}
+.overdue {
+    font-weight: 600;
+    color: #fd3838;
+    font-size: 1.5rem;
+}
